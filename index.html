@@ -102,6 +102,15 @@ input.rain{-webkit-appearance:none;appearance:none;background:radial-gradient(#f
 #extra{pointer-events:auto;background:#0a84ff;color:#fff;display:flex;align-items:center;gap:8px;white-space:nowrap}#extra.late{background:#ff453a}
 nav:first-of-type{padding-top:calc(6px + env(safe-area-inset-top,0px))}
 #lz{flex-direction:column;gap:6px;width:200px}#lzRange{width:100%}
+body #dock{left:0;right:0;bottom:0;transform:none;width:100%;max-width:100%;height:calc(58px + env(safe-area-inset-bottom,0px));padding:0 8px env(safe-area-inset-bottom,0px);gap:10px;border-radius:0;border-top:1px solid #0002;box-shadow:0 -2px 10px #0001;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body #dock::before{display:none}body #dock>:first-child{margin-left:auto}body #dock>:last-child{margin-right:auto}
+body #dock #tools{padding:4px 0 0;gap:8px;flex:none;overflow:visible;height:58px;align-self:flex-start}
+body #dock #tools button,body #dock #rulerBtn{height:54px;transform:translateY(5px)}body #dock #tools button.on{transform:none}
+body #dock #tools svg,body #dock #rulerBtn svg{height:58px;width:26px}
+body #dock #quad,body #dock #col,body #dock #pal{display:flex;flex:none;align-items:center;align-self:center;gap:5px}
+body #dock #pal>*{width:26px;min-width:26px;height:26px;flex:none}
+body #dock>button,body #dock #quad button,body #dock #col button{align-self:center;width:34px;min-width:34px;height:34px}
+#more [data-a=resetMenus]{order:99;border-top:1px solid #0002}
 </style></head><body>
 <nav><input id="title" value="Class Lesson"><button data-a="save">💾 Save</button><button data-a="open">☁ Open</button><button data-a="undo">↶</button><button data-a="redo">↷</button>
 <button data-a="insert">＋ Insert ▾</button><input type="file" id="img" accept="image/*" multiple hidden><input type="file" id="pdf" accept="application/pdf" hidden><button data-a="export">Export PDF</button>
@@ -687,7 +696,7 @@ try{lzColor=localStorage.tbLzColor||lzColor;lzSize=+localStorage.tbLzSize||lzSiz
 const lzBtn=document.querySelector('[data-t=laser]');
 const lzStrip=c=>lzBtn.querySelectorAll('rect,circle').forEach(x=>x.setAttribute('fill',x.getAttribute('r')=='9'?c+'33':c));
 const baseTool=setTool,baseOpts=opts;
-opts=()=>{if(tool=='laser'){lzColor=color;lzStrip(color);try{localStorage.tbLzColor=color}catch{}}baseOpts()};
+opts=()=>{if(tool=='laser'){lzColor=color;lzStrip(color);try{localStorage.tbLzColor=color}catch{}}baseOpts();const pc=tool=='laser'?penColor:color;document.querySelectorAll('[data-t=pen] rect').forEach((x,i)=>{if(i||x.getAttribute('height')=='6')x.setAttribute('fill',pc)})};
 setTool=t=>{const was=tool=='laser',is=t=='laser';if(was&&!is){lzColor=color;color=penColor}if(!was&&is){penColor=color;color=lzColor}baseTool(t);$('view').style.cursor=is?'none':'';draw();opts()};
 const showSize=()=>{$('lzRange').value=lzSize;$('lzVal').textContent=lzSize};
 $('lzRange').oninput=e=>{lzSize=+e.target.value;showSize();try{localStorage.tbLzSize=lzSize}catch{}};
